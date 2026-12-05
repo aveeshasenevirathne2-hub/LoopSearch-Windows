@@ -1,0 +1,44 @@
+[package]
+name = "loopsearch"
+version = "1.0.0"
+edition = "2021"
+description = "Apple-inspired Liquid Glass screen circle-to-search & offline OCR utility for Windows 10/11"
+build = "build.rs"
+
+[[bin]]
+name = "loopsearch"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.29", default-features = false, features = ["glow", "default_fonts"] }
+egui = "0.29"
+global-hotkey = "0.6"
+tray-icon = "0.19"
+xcap = "0.9"
+arboard = "3.4"
+open = "5.3"
+urlencoding = "2.1"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Foundation",
+    "Foundation_Collections",
+    "Globalization",
+    "Graphics_Imaging",
+    "Media_Ocr",
+    "Security_Cryptography",
+    "Storage_Streams",
+    "Win32_Foundation",
+    "Win32_System_WinRT",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[build-dependencies]
+winres = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
